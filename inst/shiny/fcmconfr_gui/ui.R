@@ -6,6 +6,9 @@
 shiny_ui <- function(search_env) {
 
   parent_env_vars <- ls(search_env)
+  is_list_or_df <- function(name) {
+    is.list(get(name, envir = search_env)) || is.data.frame(get(name, envir = search_en))
+  }
 
   bslib::page_sidebar(
     title = "fcmconfr GUI",

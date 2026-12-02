@@ -1,3 +1,7 @@
+app_env <- search_env
+pryr::rls(app_env)
+
+
 #' shiny_server
 #'
 #' @description
@@ -7,6 +11,15 @@
 #' @param output the data streamed from to the ui from the server
 #' @param session data surrounding the shiny instance itself
 shiny_server <- function(input, output, session) {
+
+  # str(names(mget(ls(app_env), inherits=TRUE)))
+  # message("DEBUG")
+  # message(pryr::rls(app_env))
+
+  is_list_or_df <- function(name) {
+    return(is.list(get(name, envir = app_env)) || is.data.frame(get(name, envir = app_env)))
+  }
+  shiny::updateSelectInput(session, "adj_matrices", choices = c(Filter(is_list_or_df, ls(app_env)), ""), selected = "")
 
   # Definitions Sidebar ----
   output$definitions <- shiny::renderUI(
@@ -97,7 +110,7 @@ shiny_server <- function(input, output, session) {
       shiny::need(input$adj_matrices != "", message = "none_selected")
     )
 
-    adj_matrices_input <- as.list(.GlobalEnv)[names(as.list(.GlobalEnv)) == input$adj_matrices][[1]]
+    adj_matrices_input <- get(input$adj_matrices, envir = app_env)
     if (!is.null(dim(adj_matrices_input))) {
       adj_matrices_input <- list(adj_matrices_input)
     }
