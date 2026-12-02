@@ -369,7 +369,7 @@ test_that("rtriangular_dist works", {
   test_mode <- 0.5
   test_upper <- 0.75
 
-  test_rtriangular_dist <- rtriangular_dist(test_lower, test_mode, test_upper, n = 1000)
+  test_rtriangular_dist <- fcmconfr::rtriangular_dist(test_lower, test_mode, test_upper, n = 1000)
   test_mean <- mean(test_rtriangular_dist)
   test_variance <- var(test_rtriangular_dist)
 
@@ -386,7 +386,7 @@ test_that("rtriangular_dist works", {
   test_mode <- 0
   test_upper <- 0.5
 
-  test_rtriangular_dist <- rtriangular_dist(test_lower, test_mode, test_upper, n = 1000)
+  test_rtriangular_dist <- fcmconfr::rtriangular_dist(test_lower, test_mode, test_upper, n = 1000)
   test_mean <- mean(test_rtriangular_dist)
   test_variance <- var(test_rtriangular_dist)
 
