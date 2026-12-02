@@ -87,8 +87,8 @@
 #' can be opened by clicking the arrow symbol in the top-right-hand-corner of
 #' the GUI.}
 #'
-#' @param search_env \[`env()`]\cr Defaults to the Global Environment. Used for
-#' testing purposes and should not be changed for most all use-cases.
+#' @param search_env \[`env()`]\cr Defaults to the Global Environment. Primarily
+#' used for testing purposes and should not be changed for most use-cases.
 #'
 #' @returns On exit, this function outputs a copy-and-paste sample script
 #' to call \code{\link{fcmconfr}} with the selected inputs.
@@ -108,11 +108,13 @@ fcmconfr_gui <- function(search_env = .GlobalEnv) {
   bslib::versions()
   shinyWidgets::animations
 
-  shiny_env <- new.env()
-  server <- source(system.file(file.path('shiny', 'fcmconfr_gui', 'server.R'), package = 'fcmconfr'), local = TRUE)$value
-  ui <- source(system.file(file.path('shiny', 'fcmconfr_gui', 'ui.R'), package = 'fcmconfr'), local = TRUE)$value
-  environment(ui) <- shiny_env
-  environment(server) <- shiny_env
+  shiny_env <- new.env(parent=search_env)
+
+  ui_file <- system.file('shiny', 'fcmconfr_gui', 'ui.R', package = "fcmconfr")
+  server_file <- system.file('shiny', 'fcmconfr_gui', 'server.R', package = "fcmconfr")
+
+  ui <- source(ui_file, local = TRUE)$value
+  server <- source(server_file, local = TRUE)$value
 
   # Call shinyApp
   shiny::shinyApp(
@@ -120,3 +122,4 @@ fcmconfr_gui <- function(search_env = .GlobalEnv) {
     server = server
   )
 }
+
