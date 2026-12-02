@@ -1,6 +1,5 @@
 app_env <- search_env
-pryr::rls(app_env)
-
+# pryr::rls(app_env)
 
 #' shiny_server
 #'
@@ -15,6 +14,13 @@ shiny_server <- function(input, output, session) {
   # str(names(mget(ls(app_env), inherits=TRUE)))
   # message("DEBUG")
   # message(pryr::rls(app_env))
+
+  # app_env is set to the search_env which defaults to .GlobalEnv (see
+  # fcmconfr_gui documentation). Repeated here for tests that do not
+  # read the global app_env definition defined outside shiny_server.
+  if (!exists("app_env")) {
+    app_env = search_env
+  }
 
   is_list_or_df <- function(name) {
     return(is.list(get(name, envir = app_env)) || is.data.frame(get(name, envir = app_env)))
