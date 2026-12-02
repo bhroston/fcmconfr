@@ -833,6 +833,7 @@ c.tfn <- function(...) {
 #' triangular distribution
 #'
 #' @export
+#'
 #' @example  man/examples/ex-rtriangular_dist.R
 rtriangular_dist <- function(n = integer(), lower = double(), mode = double(), upper = double()) {
   check_fcmconfr_input(n, check = "positive_integer", var_name = "n")
