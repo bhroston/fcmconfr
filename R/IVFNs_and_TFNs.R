@@ -841,13 +841,37 @@ rtriangular_dist <- function(n = integer(), lower = double(), mode = double(), u
   check_fcmconfr_input(c(mode), check = "numeric_vector", var_name = "mode")
   check_fcmconfr_input(c(upper), check = "numeric_vector", var_name = "upper")
 
-  n <- as.integer(n)
-  lower <- as.numeric(lower)
-  mode <- as.numeric(mode)
-  upper <- as.numeric(upper)
+  if (identical(n, integer())) {
+    n <- as.integer(1)
+  } else {
+    n <- as.integer(n)
+  }
+
+  if (identical(lower, double())) {
+    lower <- as.numeric(0)
+  } else {
+    lower <- as.numeric(lower)
+  }
+
+  if (identical(mode, double())) {
+    mode <- as.numeric(0)
+  } else {
+    mode <- as.numeric(mode)
+  }
+
+  if (identical(upper, double())) {
+    upper <- as.numeric(0)
+  } else {
+    upper <- as.numeric(upper)
+  }
 
   # Confirm lower <= mode <= upper
-  tfn(lower, mode, upper)
+  same_lower_mode_and_upper <- (identical(lower, mode) && identical(mode, upper))
+  if (!same_lower_mode_and_upper) {
+    tfn(lower, mode, upper)
+  } else {
+    # Do not check rank of inputs if all inputs are the same value
+  }
 
   if (identical(mode, double())) {
     mode <- (lower + upper)/2
