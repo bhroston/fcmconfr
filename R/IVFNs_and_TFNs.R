@@ -267,7 +267,7 @@ ivfn <- function(lower = double(), upper = double()) {
 #'   error = 0.2
 #' )
 create_ivfn_fcm_from_conventional_fcm <- function(conventional_adj_matrix = data.frame(),
-                                                  error =0.2) {
+                                                  error = 0.2) {
   only_positive_values <- ifelse(all(conventional_adj_matrix >= 0), TRUE, FALSE)
   adj_matrix_w_ivfns <- as.data.frame(apply(
     conventional_adj_matrix, c(1, 2),
@@ -854,7 +854,7 @@ rtriangular_dist <- function(n = integer(), lower = double(), mode = double(), u
   }
 
   if (identical(mode, double())) {
-    mode <- as.numeric(0)
+    mode <- 0
   } else {
     mode <- as.numeric(mode)
   }
@@ -871,10 +871,6 @@ rtriangular_dist <- function(n = integer(), lower = double(), mode = double(), u
     tfn(lower, mode, upper)
   } else {
     # Do not check rank of inputs if all inputs are the same value
-  }
-
-  if (identical(mode, double())) {
-    mode <- (lower + upper)/2
   }
 
   if (lower == upper) {

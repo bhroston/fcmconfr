@@ -146,6 +146,8 @@ test_that("ivfn works", {
   expect_error(ivfn(1, -1))
   expect_error(ivfn(-Inf, Inf))
   expect_error(ivfn("a", "b"))
+  expect_error(ivfn(0))
+  expect_no_error(ivfn())
 })
 
 
@@ -155,24 +157,54 @@ test_that("create_ivfn_fcm_from_conventional_fcm works", {
     "B" = c(-0.1, 0, 0.3),
     "C" = c(0.4, -0.9, 0)
   )
-
   ivfn_fcm <- create_ivfn_fcm_from_conventional_fcm(test_fcm, error = 0.2)
-
   expected_lowers <- data.frame(
     "A" = c(0, 0.3, 0.1),
     "B" = c(-0.3, 0, 0.1),
     "C" = c(0.2, -1, 0)
   )
-
   expected_uppers <- data.frame(
     "A" = c(0, 0.7, 0.5),
     "B" = c(0, 0, 0.5),
     "C" = c(0.6, -0.7, 0)
   )
-
   expected_ivfn_fcm <- make_adj_matrix_w_ivfns(expected_lowers, expected_uppers)
-
   expect_equal(ivfn_fcm, expected_ivfn_fcm, ignore_attr = TRUE)
+
+
+  test_fcm_2 <- data.frame(
+    "A" = c(0, 0.5),
+    "B" = c(0.1, 0)
+  )
+  ivfn_fcm <- create_ivfn_fcm_from_conventional_fcm(test_fcm_2, error=0.3)
+  expected_lowers <- data.frame(
+    "A" = c(0, 0.2),
+    "B" = c(0.0, 0)
+  )
+  expected_uppers <- data.frame(
+    "A" = c(0, 0.8),
+    "B" = c(0.4, 0)
+  )
+  expected_ivfn_fcm <- make_adj_matrix_w_ivfns(expected_lowers, expected_uppers)
+  expect_equal(ivfn_fcm, expected_ivfn_fcm, ignore_attr = TRUE)
+
+
+  test_fcm_3 <- data.frame(
+    "A" = c(0.9, 0.1),
+    "B" = c(-0.1, 0)
+  )
+  ivfn_fcm <- create_ivfn_fcm_from_conventional_fcm(test_fcm_3, error=0.3)
+  expected_lowers <- data.frame(
+    "A" = c(0.6, 0),
+    "B" = c(-0.4, 0)
+  )
+  expected_uppers <- data.frame(
+    "A" = c(1, 0.4),
+    "B" = c(0, 0)
+  )
+  expected_ivfn_fcm <- make_adj_matrix_w_ivfns(expected_lowers, expected_uppers)
+  expect_equal(ivfn_fcm, expected_ivfn_fcm, ignore_attr = TRUE)
+
 })
 
 
@@ -306,6 +338,8 @@ test_that("tfn works", {
   expect_error(tfn(-1, 1, 0.5))
   expect_error(tfn(-Inf, 0, Inf))
   expect_error(tfn("a", 0, 1))
+  expect_equal(tfn(), tfn(0, 0, 0))
+  expect_error(tfn(0,0))
 })
 
 
@@ -314,27 +348,39 @@ test_that("create_tfn_fcm_from_conventional_fcm works", {
   test_fcm <- data.frame(
     "A" = c(0, 0.5, 0.3),
     "B" = c(-0.1, 0, 0.3),
-    "C" = c(0.4, -0.9, 0)
+    "C" = c(0.1, -0.9, 0)
   )
-
-  tfn_fcm <- create_tfn_fcm_from_conventional_fcm(test_fcm, error = 0.2)
-
+  tfn_fcm <- create_tfn_fcm_from_conventional_fcm(test_fcm, error = 0.3)
   expected_lowers <- data.frame(
-    "A" = c(0, 0.3, 0.1),
-    "B" = c(-0.3, 0, 0.1),
-    "C" = c(0.2, -1, 0)
+    "A" = c(0, 0.2, 0.0),
+    "B" = c(-0.4, 0, 0.0),
+    "C" = c(0, -1, 0)
   )
-
   expected_modes <- test_fcm
-
   expected_uppers <- data.frame(
-    "A" = c(0, 0.7, 0.5),
-    "B" = c(0, 0, 0.5),
-    "C" = c(0.6, -0.7, 0)
+    "A" = c(0, 0.8, 0.6),
+    "B" = c(0, 0, 0.6),
+    "C" = c(0.4, -0.6, 0)
   )
-
   expected_tfn_fcm <- make_adj_matrix_w_tfns(expected_lowers, expected_modes, expected_uppers)
+  expect_equal(tfn_fcm, expected_tfn_fcm, ignore_attr = TRUE)
 
+
+  test_fcm_2 <- data.frame(
+    "A" = c(0, 0.9),
+    "B" = c(0.1, 0)
+  )
+  tfn_fcm <- create_tfn_fcm_from_conventional_fcm(test_fcm_2, error = 0.2)
+  expected_lowers <- data.frame(
+    "A" = c(0, 0.7),
+    "B" = c(0, 0)
+  )
+  expected_modes <- test_fcm_2
+  expected_uppers <- data.frame(
+    "A" = c(0, 1.0),
+    "B" = c(0.3, 0)
+  )
+  expected_tfn_fcm <- make_adj_matrix_w_tfns(expected_lowers, expected_modes, expected_uppers)
   expect_equal(tfn_fcm, expected_tfn_fcm, ignore_attr = TRUE)
 })
 
@@ -400,12 +446,13 @@ test_that("rtriangular_dist works", {
   expect_lt(perc_error_of_vars, 0.01)
 
   expect_error(rtriangular_dist(100, 1, 0, 1))
-  expect_error(rtriangular_dist(100, lower = 0, upper = 1))
 
   expect_error(rtriangular_dist(n = "a", 0, 0.5, 1))
   expect_error(rtriangular_dist(n = 50.5, 0, 0.5, 1))
 
   expect_no_error(rtriangular_dist(100, 1, 1, 1))
+
+  expect_equal(rtriangular_dist(), rtriangular_dist(1, 0, 0, 0))
 })
 
 

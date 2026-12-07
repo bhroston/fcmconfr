@@ -6,7 +6,7 @@
 rlang::check_installed("shinytest2")
 
 library(shinytest2)
-pkgload::load_all()
+# pkgload::load_all()
 
 test_sample_fcm_app <- function() {
   test_env_store <- new.env(parent=.GlobalEnv)
@@ -21,10 +21,15 @@ test_that("{shinytest2} recording: st2-1692237266368", {
   # Don't run these tests on the CRAN build servers
   #   skip_on_cran()
 
-  app <- shinytest2::AppDriver$new(
-    test_sample_fcm_app(),
-    variant = platform_variant(),
-    height = 765, width = 1201,
+  # Expected warning where the search for "x" in the test_env_store variable
+  # cannot be found in the test suite. This issue is only relevant to testing
+  # and the warning does not appear in actual function use.
+  suppressWarnings(
+    app <- shinytest2::AppDriver$new(
+      test_sample_fcm_app(),
+      variant = platform_variant(),
+      height = 765, width = 1201,
+    )
   )
   chromote_session <- app$get_chromote_session()
 
