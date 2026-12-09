@@ -1,4 +1,5 @@
 
+#' @srrstats {G5.3}
 
 test_that("defuzz_ivfn_or_tfn works", {
   expect_equal(defuzz_ivfn_or_tfn(1), 1)

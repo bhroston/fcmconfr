@@ -1,6 +1,8 @@
 
-requireNamespace("igraph")
+#' @srrstats {EA6.0, EA6.0a, EA6.0b, EA6.0e}
+#' @srrstats {EA6.0c, EA6.0d}
 
+requireNamespace("igraph")
 
 # fcmconfr ----
 test_that("fcmconfr works", {

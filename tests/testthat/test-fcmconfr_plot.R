@@ -1,4 +1,6 @@
 
+#' @srrstats {EA6.1}
+
 requireNamespace("vdiffr")
 
 test_that("fcmconfr_plot additional inputs work", {
