@@ -23,7 +23,7 @@ shiny_server <- function(input, output, session) {
   }
 
   is_list_or_df <- function(name) {
-    return(is.list(get(name, envir = app_env)) || is.data.frame(get(name, envir = app_env)))
+    return(is.list(get(name, envir = app_env)) || is.data.frame(get(name, envir = app_env)) || isS4(get(name, envir = app_env)))
   }
   shiny::updateSelectInput(session, "adj_matrices", choices = c(Filter(is_list_or_df, ls(app_env)), ""), selected = "")
 
