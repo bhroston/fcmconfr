@@ -3,9 +3,9 @@
 #' @srrstats {G5.11, G5.11a} No large data sets are used in the extended tests.
 #' @srrstats {G5.12} Instructions on how to run extended tests is provided in
 #' tests/README.md.
-#' @srrstats {BS7.3} Tests include scaling tests for algorithmic efficiency
-#' with sizes of input data.
 #' @srrstats {G5.7} Tests include algorithm performance tests.
+#' @srrstats {BS7.3, NW1,1} Tests include scaling tests for algorithmic efficiency
+#' with sizes of input data.
 #' @noRd
 NULL
 

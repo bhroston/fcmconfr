@@ -1,6 +1,5 @@
-#' @srrstats {G2.0, G2.0a, G2.1, G2.1a, G2.2, G2.3, G2.3a, G2.3b} Thorough input
-#'  validation methods are applied
-#'
+#' @srrstats {G2.0, G2.0a, G2.1, G2.1a, G2.2, G2.3, G2.3a, G2.3b,
+#' NW2.2, NW2,3, NW2.6, NW2.8} Thorough input validation methods are applied
 #' @srrstats {G2.4, G2.4a, G2.4b, G2.4c} Data type assertions performed
 #' @srrstats {G2.6, G2.7, G2.8, G2.9, G2.12} Additional input validations applied
 #'  validation methods are applied
@@ -15,8 +14,11 @@
 #'  additional attributes
 #' @srrstats {EA4.1} Input validation functions validate integer vs
 #'  numeric inputs
+#' @srrstats {NW2.11} Validate adjacency matrix column names
 #' @noRd
 NULL
+
+
 
 
 ################################################################################
@@ -30,10 +32,15 @@ NULL
 #   - check_adj_matrix_list
 #   - check_square_adj_matrix
 #   - check_numeric_vector
+#   - check_ivfn_vector
+#   - check_tfn_vector
 #   - check_choice_selection
 #   - check_positive_number
 #   - check_positive_integer
 #   - check_logical
+#   - check_color
+#   - check_shape
+#   - check_no_invalid_data
 #   - assert_var_name
 #   - assert_matrix
 #
@@ -955,6 +962,7 @@ assert_var_name <- function(var_name_input = "") {
 #' @param adj_matrix A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' Sparse matrix inputs are accepted.
 #' @param fcm_class The class of the FCM represented by the adjacency matrix. Must
 #' be one of the following: 'conventional', 'ivfn', or 'tfn'
 #' @param var_name_input a character object for the name of the input variable

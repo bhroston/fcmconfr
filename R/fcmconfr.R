@@ -18,6 +18,21 @@
 # rOpenSci Statistical Software Standards ----
 #' @srrstats {EA4.2} Primary fcmconfr object features corresponding plot
 #' and print functions
+#' @srrstats {NW1.0} Package documents application and academic description of intent
+#' @srrstats {NW1.2, NW1.3} Weight interpretation, network architecture and interpretation is described
+#' @srrstats {NW2.0} Package uses any square (nxn) matrix object; accepts
+#' igraph, networkx, or manuallly-defined adjacency matrices
+#' @srrstats {NW2.1} Square (nxn) matrices are denoted as accepted inputs
+#' @srrstats {NW2.7} Package explicitly accepts Sparse Matrix objects
+#' @srrstats {NW2.9, NW2.10, NW2.10a} fcmconfr() reads adj matrix metadata and passes column
+#' names to output
+#' @srrstats {NW2.12} Use default column names where none are given in input
+#'
+
+
+
+
+
 #' @noRd
 NULL
 # ----
@@ -29,6 +44,23 @@ NULL
 #' @description
 #' This is the primary function of the fcmconfr package. This function performs
 #' the following three analyses on the input fuzzy cognitive maps (FCMs).
+#'
+#' FCM's are directed, weighted graphs that may contain loops (i.e., feedback
+#' loops).
+#'
+#' FCM's are network structures whose nodes can represent real-world entities,
+#' functions, etc., directed connections capture how those entities and functions
+#' influence one another, and edge weights describe the magnitude or strength of
+#' those influences.
+#'
+#' Edge weights are unique to directed connections between nodes. For example,
+#' the edge weight describing the connection from Node A to Node B describes
+#' the influence of Node A on Node B. Likewise, the connectiong from Node B to
+#' Node A describes the influence of Node B on Node A. An edge weight of 0 (or
+#' null) refers to no causal connection between two nodes (i.e., Node A has no
+#' direct influence on Node B).
+#'
+#'
 #'
 #' \enumerate{
 #'    \item Dynamic Simulation: The dynamic behavior of one or more input FCMs
@@ -239,6 +271,7 @@ NULL
 #' @param adj_matrices \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' Sparse matrix inputs are accepted.
 #' @param agg_function \[`character(1)`]\cr Aggregate the adj. matrices into a single FCM by taking
 #' either the mean or median of the edge weights for edges included in multiple maps
 #' @param num_mc_fcms \[`integer(1)` - Positive] The number of inferences to

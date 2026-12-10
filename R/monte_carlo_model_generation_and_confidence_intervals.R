@@ -36,6 +36,7 @@
 #' @param adj_matrices  \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' Sparse matrix inputs are accepted.
 #' @param n_samples \[`integer()` - Positive]\cr The number of samples to draw
 #' with the selected sampling method. Also, the number of sampled models to
 #' generate.

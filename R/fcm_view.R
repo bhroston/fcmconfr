@@ -29,6 +29,7 @@
 #' @param adj_matrix \[`list() or data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' Sparse matrix inputs are accepted.
 #' @param fcm_visNetwork An fcm_view visNetwork object output. fcm_view accepts
 #' either an adj_matrix or fcm_visNetwork input but NOT both.
 #' @param shiny View visNetwork output in an interactive shiny app. Allows the
