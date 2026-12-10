@@ -267,7 +267,7 @@ ivfn <- function(lower = double(), upper = double()) {
 #'   error = 0.2
 #' )
 create_ivfn_fcm_from_conventional_fcm <- function(conventional_adj_matrix = data.frame(),
-                                                  error =0.2) {
+                                                  error = 0.2) {
   only_positive_values <- ifelse(all(conventional_adj_matrix >= 0), TRUE, FALSE)
   adj_matrix_w_ivfns <- as.data.frame(apply(
     conventional_adj_matrix, c(1, 2),
@@ -833,6 +833,7 @@ c.tfn <- function(...) {
 #' triangular distribution
 #'
 #' @export
+#'
 #' @example  man/examples/ex-rtriangular_dist.R
 rtriangular_dist <- function(n = integer(), lower = double(), mode = double(), upper = double()) {
   check_fcmconfr_input(n, check = "positive_integer", var_name = "n")
@@ -840,16 +841,36 @@ rtriangular_dist <- function(n = integer(), lower = double(), mode = double(), u
   check_fcmconfr_input(c(mode), check = "numeric_vector", var_name = "mode")
   check_fcmconfr_input(c(upper), check = "numeric_vector", var_name = "upper")
 
-  n <- as.integer(n)
-  lower <- as.numeric(lower)
-  mode <- as.numeric(mode)
-  upper <- as.numeric(upper)
+  if (identical(n, integer())) {
+    n <- as.integer(1)
+  } else {
+    n <- as.integer(n)
+  }
 
-  # Confirm lower <= mode <= upper
-  tfn(lower, mode, upper)
+  if (identical(lower, double())) {
+    lower <- as.numeric(0)
+  } else {
+    lower <- as.numeric(lower)
+  }
 
   if (identical(mode, double())) {
-    mode <- (lower + upper)/2
+    mode <- 0
+  } else {
+    mode <- as.numeric(mode)
+  }
+
+  if (identical(upper, double())) {
+    upper <- as.numeric(0)
+  } else {
+    upper <- as.numeric(upper)
+  }
+
+  # Confirm lower <= mode <= upper
+  same_lower_mode_and_upper <- (identical(lower, mode) && identical(mode, upper))
+  if (!same_lower_mode_and_upper) {
+    tfn(lower, mode, upper)
+  } else {
+    # Do not check rank of inputs if all inputs are the same value
   }
 
   if (lower == upper) {

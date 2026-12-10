@@ -26,12 +26,13 @@ NULL
 #' @srrstatsNA {G4.0} Software does not enables outputs to be written to local
 #' files.
 #' @srrstatsNA {G5.0} Tests require non-standard data sets.
-#' @srrstatsNA {G5.4c} Outputs are not compared to values in published papers.
+#' @srrstatsNA {G5.4b, G5.4c} Outputs are not compared to values in published papers.
+#' @srrstatsNA {G5.9a} Trivial noise not relevant to stochasticity use in package.
 #' @srrstatsNA {BS1.0} No use of the term "hyperparameter".
 #' @srrstatsNA {BS1.2, BS1.2a, BS1.2b, BS1.2c} No prior distributions used.
-#' @srrstatsNA {BS1.3a, BS1.3b} Functionality not supported in this
-#' package.
+#' @srrstatsNA {BS1.3a, BS1.3b} Functionality not supported in this package.
 #' @srrstatsNA {BS1.5} Only 1 convergence checker used.
+#' @srrstatsNA {BS2.1a} No pre-processing routines applied.
 #' @srrstatsNA {BS2.8} No subsequent runs used.
 #' @srrstatsNA {BS2.9, BS2.10} No Markov Chains used.
 #' @srrstatsNA {BS3.1, BS3.2} Collinearity not relevant to package calculations.

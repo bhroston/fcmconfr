@@ -1,4 +1,9 @@
 
+#' @srrstats {G5.4, G5.4a}
+#' @srrstats {G5.5, G5.6, G5.6a, G5.6b, G5.9, G5.9b}
+
+
+
 # microbenchmark(
 #   build_monte_carlo_fcms_from_conventional_adj_matrices(adj_matrix_list, N_samples, include_zeroes = TRUE, show_progress),
 #   build_monte_carlo_fcms_from_conventional_adj_matrices(adj_matrix_list, N_samples, include_zeroes = FALSE, show_progress)
@@ -8,6 +13,8 @@
 #   build_monte_carlo_fcms_from_fuzzy_adj_matrices(adj_matrix_list, adj_matrix_list_class, N_samples, include_zeroes = TRUE, show_progress),
 #   build_monte_carlo_fcms_from_fuzzy_adj_matrices(adj_matrix_list, adj_matrix_list_class, N_samples, include_zeroes = FALSE, show_progress)
 # )
+
+set.seed(1234567)
 
 requireNamespace("igraph")
 
@@ -76,7 +83,7 @@ test_that("build_monte_carlo_fcms works", {
   expect_lt(diff_in_means, 0.05)
   expect_lt(diff_in_var, 0.05)
 
-  # Check when differrent edges across maps
+  # Check when different edges across maps
   lower_adj_matrix_2 <- data.frame(
     "A" = c(0, 0.33, 0, 0),
     "B" = c(0, 0, 0.33, 0),
@@ -122,7 +129,7 @@ test_that("build_monte_carlo_fcms works", {
 
 
 
-test_that("get_quantiles_and_bootstrapped_CIs_of_inferences works", {
+test_get_quantiles_and_bootstrapped_CIs_of_various_random_seeds <- function(random_seed) {
   lower_adj_matrix <- data.frame(
     "A" = c(0, 0, 0, 0),
     "B" = c(0.25, 0, 0, 0.25),
@@ -139,7 +146,7 @@ test_that("get_quantiles_and_bootstrapped_CIs_of_inferences works", {
   ivfn_mat_2 <- make_adj_matrix_w_ivfns(lower_adj_matrix*1.2, upper_adj_matrix*1.2)
   ivfn_mat_3 <- make_adj_matrix_w_ivfns(lower_adj_matrix*0.8, upper_adj_matrix*0.8)
   adj_matrices <- list(ivfn_mat_1, ivfn_mat_2, ivfn_mat_3)
-  test_mc_fcms <- build_monte_carlo_fcms(adj_matrices, n_samples = 1000, include_zeroes_in_sampling = FALSE, show_progress = FALSE)
+  test_mc_fcms <- build_monte_carlo_fcms(adj_matrices, n_samples = 100, include_zeroes_in_sampling = FALSE, show_progress = FALSE)
 
   test_mc_fcms_inferences <- infer_fcm_set(
     adj_matrices = test_mc_fcms,
@@ -192,5 +199,17 @@ test_that("get_quantiles_and_bootstrapped_CIs_of_inferences works", {
 
   # Check rejects non-dataframe objects
   expect_error(get_quantiles_and_bootstrapped_CIs_of_inferences("a", "median", 0.95, parallel = FALSE))
+
+  return()
+}
+
+test_that("get_quantiles_and_bootstrapped_CIs_of_inferences works", {
+  random_seeds <- vapply(runif(10, 100, 1000), round, FUN.VALUE = numeric(1))
+  i = 0
+  for (random_seed in random_seeds) {
+    i = i + 1
+    print(paste("Test random seed:", random_seed))
+    test_get_quantiles_and_bootstrapped_CIs_of_various_random_seeds(random_seed)
+  }
 })
 

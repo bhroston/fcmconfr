@@ -1,6 +1,8 @@
 
-requireNamespace("igraph")
+#' @srrstats {EA6.0, EA6.0a, EA6.0b, EA6.0e}
+#' @srrstats {EA6.0c, EA6.0d}
 
+requireNamespace("igraph")
 
 # fcmconfr ----
 test_that("fcmconfr works", {
@@ -723,150 +725,158 @@ test_that("get_fcmconfr_inferences works", {
 test_that("summary.fcmconfr and print.summary.fcmconfr works", {
 
   # Individuals, Aggregate, Monte Carlo, and Bootstrap
-  test_fcmconfr <- fcmconfr(
-    adj_matrices = sample_fcms$simple_fcms$conventional_fcms,
-    # Aggregation and Monte Carlo Sampling
-    agg_function = 'mean',
-    num_mc_fcms = 100,
-    # Simulation
-    initial_state_vector = c(1, 1, 1, 1, 1, 1, 1),
-    clamping_vector = c(1, 0, 0, 0, 0, 0, 0),
-    activation = 'rescale',
-    squashing = 'sigmoid',
-    lambda = 1,
-    point_of_inference = 'final',
-    max_iter = 100,
-    min_error = 1e-05,
-    # Inference Estimation (bootstrap)
-    ci_centering_function = 'mean',
-    confidence_interval = 0.95,
-    num_ci_bootstraps = 1000,
-    # Runtime Options
-    show_progress = TRUE,
-    parallel = TRUE,
-    n_cores = 2,
-    # Additional Options
-    run_agg_calcs = TRUE,
-    run_mc_calcs = TRUE,
-    run_ci_calcs = TRUE,
-    include_zeroes_in_sampling = TRUE,
-    include_sims_in_output = TRUE
-  )
+  invisible(capture.output(
+    test_fcmconfr <- fcmconfr(
+      adj_matrices = sample_fcms$simple_fcms$conventional_fcms,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = c(1, 1, 1, 1, 1, 1, 1),
+      clamping_vector = c(1, 0, 0, 0, 0, 0, 0),
+      activation = 'rescale',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = 'final',
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = 'mean',
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 1000,
+      # Runtime Options
+      show_progress = TRUE,
+      parallel = TRUE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = TRUE,
+      include_zeroes_in_sampling = TRUE,
+      include_sims_in_output = TRUE
+    )
+  ))
 
   summary_object <- summary(test_fcmconfr)
   expect_no_error(
-    print(summary_object)
+    capture.output(print(summary_object))
   )
 
 
 
   # Individuals, Aggregate, Monte Carlo, and NO Bootstrap
-  test_fcmconfr <- fcmconfr(
-    adj_matrices = sample_fcms$simple_fcms$ivfn_fcms,
-    # Aggregation and Monte Carlo Sampling
-    agg_function = 'mean',
-    num_mc_fcms = 100,
-    # Simulation
-    initial_state_vector = c(1, 1, 1, 1, 1, 1, 1),
-    clamping_vector = c(1, 0, 0, 0, 0, 0, 0),
-    activation = 'rescale',
-    squashing = 'sigmoid',
-    lambda = 1,
-    point_of_inference = 'final',
-    max_iter = 100,
-    min_error = 1e-05,
-    # Inference Estimation (bootstrap)
-    ci_centering_function = 'mean',
-    confidence_interval = 0.95,
-    num_ci_bootstraps = 1000,
-    # Runtime Options
-    show_progress = TRUE,
-    parallel = TRUE,
-    n_cores = 2,
-    # Additional Options
-    run_agg_calcs = TRUE,
-    run_mc_calcs = TRUE,
-    run_ci_calcs = FALSE,
-    include_zeroes_in_sampling = TRUE,
-    include_sims_in_output = TRUE
-  )
+  invisible(capture.output(
+    test_fcmconfr <- fcmconfr(
+      adj_matrices = sample_fcms$simple_fcms$ivfn_fcms,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = c(1, 1, 1, 1, 1, 1, 1),
+      clamping_vector = c(1, 0, 0, 0, 0, 0, 0),
+      activation = 'rescale',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = 'final',
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = 'mean',
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 1000,
+      # Runtime Options
+      show_progress = TRUE,
+      parallel = TRUE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = FALSE,
+      include_zeroes_in_sampling = TRUE,
+      include_sims_in_output = TRUE
+    )
+  ))
 
   summary_object <- summary(test_fcmconfr)
   expect_no_error(
-    print(summary_object)
+    capture.output(print(summary_object))
   )
 
 
   # Individuals, Aggregate, NO Monte Carlo, and NO Bootstrap
-  test_fcmconfr <- fcmconfr(
-    adj_matrices = sample_fcms$simple_fcms$tfn_fcms,
-    # Aggregation and Monte Carlo Sampling
-    agg_function = 'mean',
-    num_mc_fcms = 100,
-    # Simulation
-    initial_state_vector = c(1, 1, 1, 1, 1, 1, 1),
-    clamping_vector = c(1, 0, 0, 0, 0, 0, 0),
-    activation = 'rescale',
-    squashing = 'sigmoid',
-    lambda = 1,
-    point_of_inference = 'final',
-    max_iter = 100,
-    min_error = 1e-05,
-    # Inference Estimation (bootstrap)
-    ci_centering_function = 'mean',
-    confidence_interval = 0.95,
-    num_ci_bootstraps = 1000,
-    # Runtime Options
-    show_progress = TRUE,
-    parallel = TRUE,
-    n_cores = 2,
-    # Additional Options
-    run_agg_calcs = TRUE,
-    run_mc_calcs = FALSE,
-    run_ci_calcs = FALSE,
-    include_zeroes_in_sampling = TRUE,
-    include_sims_in_output = TRUE
-  )
+  invisible(capture.output(
+    test_fcmconfr <- fcmconfr(
+      adj_matrices = sample_fcms$simple_fcms$tfn_fcms,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = c(1, 1, 1, 1, 1, 1, 1),
+      clamping_vector = c(1, 0, 0, 0, 0, 0, 0),
+      activation = 'rescale',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = 'final',
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = 'mean',
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 1000,
+      # Runtime Options
+      show_progress = TRUE,
+      parallel = TRUE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = FALSE,
+      run_ci_calcs = FALSE,
+      include_zeroes_in_sampling = TRUE,
+      include_sims_in_output = TRUE
+    )
+  ))
 
   summary_object <- summary(test_fcmconfr)
   expect_no_error(
-    print(summary_object)
+    capture.output(print(summary_object))
   )
 
   # Individuals, NO Aggregate, NO Monte Carlo, and NO Bootstrap
-  test_fcmconfr <- fcmconfr(
-    adj_matrices = sample_fcms$simple_fcms$conventional_fcms,
-    # Aggregation and Monte Carlo Sampling
-    agg_function = 'mean',
-    num_mc_fcms = 100,
-    # Simulation
-    initial_state_vector = c(1, 1, 1, 1, 1, 1, 1),
-    clamping_vector = c(1, 0, 0, 0, 0, 0, 0),
-    activation = 'rescale',
-    squashing = 'sigmoid',
-    lambda = 1,
-    point_of_inference = 'final',
-    max_iter = 100,
-    min_error = 1e-05,
-    # Inference Estimation (bootstrap)
-    ci_centering_function = 'mean',
-    confidence_interval = 0.95,
-    num_ci_bootstraps = 1000,
-    # Runtime Options
-    show_progress = TRUE,
-    parallel = TRUE,
-    n_cores = 2,
-    # Additional Options
-    run_agg_calcs = TRUE,
-    run_mc_calcs = FALSE,
-    run_ci_calcs = FALSE,
-    include_zeroes_in_sampling = TRUE,
-    include_sims_in_output = TRUE
-  )
+  invisible(capture.output(
+    test_fcmconfr <- fcmconfr(
+      adj_matrices = sample_fcms$simple_fcms$conventional_fcms,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = c(1, 1, 1, 1, 1, 1, 1),
+      clamping_vector = c(1, 0, 0, 0, 0, 0, 0),
+      activation = 'rescale',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = 'final',
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = 'mean',
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 1000,
+      # Runtime Options
+      show_progress = TRUE,
+      parallel = TRUE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = FALSE,
+      run_ci_calcs = FALSE,
+      include_zeroes_in_sampling = TRUE,
+      include_sims_in_output = TRUE
+    )
+  ))
 
   summary_object <- summary(test_fcmconfr)
   expect_no_error(
-    print(summary_object)
+    capture.output(print(summary_object))
   )
 })
 
