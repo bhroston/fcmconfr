@@ -208,7 +208,7 @@ test_that("get_quantiles_and_bootstrapped_CIs_of_inferences works", {
   i = 0
   for (random_seed in random_seeds) {
     i = i + 1
-    print(paste("Test random seed:", random_seed))
+    # print(paste("Test random seed:", random_seed))
     test_get_quantiles_and_bootstrapped_CIs_of_various_random_seeds(random_seed)
   }
 })
