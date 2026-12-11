@@ -33,7 +33,8 @@ fcmconfr(
 \arguments{
 \item{adj_matrices}{[\code{list()}]\cr A single adjacency matrix or a list of
 adjacency matrices (n x n) representing FCMs. Matrices can have conventional
-edge weights, IVFN edge weights or TFN edge weights.}
+edge weights, IVFN edge weights or TFN edge weights.
+Sparse matrix inputs are accepted.}
 
 \item{agg_function}{[\code{character(1)}]\cr Aggregate the adj. matrices into a single FCM by taking
 either the mean or median of the edge weights for edges included in multiple maps}
@@ -122,6 +123,21 @@ well as function inputs.
 \description{
 This is the primary function of the fcmconfr package. This function performs
 the following three analyses on the input fuzzy cognitive maps (FCMs).
+
+FCM's are directed, weighted graphs that may contain loops (i.e., feedback
+loops).
+
+FCM's are network structures whose nodes can represent real-world entities,
+functions, etc., directed connections capture how those entities and functions
+influence one another, and edge weights describe the magnitude or strength of
+those influences.
+
+Edge weights are unique to directed connections between nodes. For example,
+the edge weight describing the connection from Node A to Node B describes
+the influence of Node A on Node B. Likewise, the connectiong from Node B to
+Node A describes the influence of Node B on Node A. An edge weight of 0 (or
+null) refers to no causal connection between two nodes (i.e., Node A has no
+direct influence on Node B).
 
 \enumerate{
 \item Dynamic Simulation: The dynamic behavior of one or more input FCMs

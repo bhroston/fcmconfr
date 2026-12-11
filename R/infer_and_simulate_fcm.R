@@ -1,4 +1,5 @@
 
+
 ################################################################################
 # infer_and_simulate_fcm.R
 #
@@ -28,6 +29,13 @@
 #   - print.infer_ivfn_or_tfn_fcm
 #
 ################################################################################
+
+# rOpenSci Statistical Software Standards ----
+#' @srrstats {NW4.0} Matrix multiplication uses standard rlang operators
+#' @srrstats {NW4.2, NW4.3, NW4.3a, NW4.3b, NW4.4} max_iter and min_error inputs
+#' offer robust iteration controls.
+#' @noRd
+NULL
 
 
 #' Infer Multiple FCMs in a List

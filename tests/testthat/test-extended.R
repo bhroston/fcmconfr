@@ -6,6 +6,7 @@
 #' @srrstats {G5.7} Tests include algorithm performance tests.
 #' @srrstats {BS7.3, NW1,1} Tests include scaling tests for algorithmic efficiency
 #' with sizes of input data.
+#' @srrstats {NW6.13} Scaling tests implemented
 #' @noRd
 NULL
 

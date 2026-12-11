@@ -20,7 +20,8 @@ infer_fcm(
 \arguments{
 \item{adj_matrix}{[\verb{list() or data.frame()}]\cr A single adjacency matrix
 (n x n) representing FCMs. An adjacency matrix can have conventional
-edge weights, IVFN edge weights or TFN edge weights.}
+edge weights, IVFN edge weights or TFN edge weights.
+Sparse matrix inputs are accepted.}
 
 \item{initial_state_vector}{[\code{vector("double")}]\cr A list of state values
 (one per node) at the start of an FCM simulation. In pulse simulations the

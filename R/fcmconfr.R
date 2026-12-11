@@ -27,12 +27,9 @@
 #' @srrstats {NW2.9, NW2.10, NW2.10a} fcmconfr() reads adj matrix metadata and passes column
 #' names to output
 #' @srrstats {NW2.12} Use default column names where none are given in input
-#'
-
-
-
-
-
+#' @srrstats {NW5.0, NW5.7, NW6.9} fcmconfr outputs contain input metadata and all control parameters
+#' @srrstats {NW5.2, NW5.3, NW5.4} Robust outputs available (print, summary)
+#' @srrstats {NW5.9} Plotting routine examples given in vignette
 #' @noRd
 NULL
 # ----

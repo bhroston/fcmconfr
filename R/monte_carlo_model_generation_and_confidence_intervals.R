@@ -1,4 +1,5 @@
 
+
 ################################################################################
 # monte_carlo_model_generation_and_confidence_intervals.R
 #
@@ -9,6 +10,13 @@
 #   - get_quantiles_and_bootstrapped_CIs_of_inferences
 #
 ################################################################################
+
+
+# rOpenSci Statistical Software Standards ----
+#' @srrstats {NW4.6} Robust user control of stochastic parameters
+#' @noRd
+NULL
+
 
 #' Build Monte Carlo FCMs
 #'

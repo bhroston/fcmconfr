@@ -1,4 +1,10 @@
 
+#' @srrstats {NW6.7, NW6.8} Confirm iteration controls
+#' @srrstats {NW6.11} Benchmarked FCM simulations with literature examples
+#' @noRd
+NULL
+
+
 # functions_to_check <- c("infer_fcm_set")
 # yaml_list <- autotest::examples_to_yaml(package = ".", functions = functions_to_check)
 # res <- autotest::autotest_yaml(yaml = yaml_list, test = TRUE)

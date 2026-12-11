@@ -13,6 +13,8 @@
 ################################################################################
 
 #' @srrstats {G5.2, G5.2a, G5.2b, G5.8, G5.8a, G5.8b, G5.8c, G5.8d}
+#' @noRd
+NULL
 
 requireNamespace("data.table")
 requireNamespace("Matrix")

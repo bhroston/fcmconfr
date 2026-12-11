@@ -18,6 +18,12 @@
 #
 ################################################################################
 
+# rOpenSci Statistical Software Standards ----
+#' @srrstats {NW5.5} See plot.fcmconfr
+#' @noRd
+NULL
+
+
 #' Plot fcmconfr
 #'
 #' @description

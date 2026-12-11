@@ -1,5 +1,5 @@
 #' @srrstats {G2.0, G2.0a, G2.1, G2.1a, G2.2, G2.3, G2.3a, G2.3b,
-#' NW2.2, NW2,3, NW2.6, NW2.8} Thorough input validation methods are applied
+#' NW2.2, NW2.3, NW2.6, NW2.8} Thorough input validation methods are applied
 #' @srrstats {G2.4, G2.4a, G2.4b, G2.4c} Data type assertions performed
 #' @srrstats {G2.6, G2.7, G2.8, G2.9, G2.12} Additional input validations applied
 #'  validation methods are applied
@@ -15,6 +15,7 @@
 #' @srrstats {EA4.1} Input validation functions validate integer vs
 #'  numeric inputs
 #' @srrstats {NW2.11} Validate adjacency matrix column names
+#' @srrstats {NW6.1} Robust input validation for adjacency matrices
 #' @noRd
 NULL
 

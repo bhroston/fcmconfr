@@ -1,6 +1,9 @@
 
 #' @srrstats {EA6.0, EA6.0a, EA6.0b, EA6.0e}
 #' @srrstats {EA6.0c, EA6.0d}
+#' @srrstats {NW6.3, NW6.4} Validate output labels
+#' @noRd
+NULL
 
 requireNamespace("igraph")
 
