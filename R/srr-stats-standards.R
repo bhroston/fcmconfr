@@ -54,12 +54,13 @@ NULL
 #' @srrstatsNA {NW4.7, NW4.7a, NW4.8, NW5.6, NW6.5, NW6.6} No network "grouping" algorithms used
 #' @srrstatsNA {NW5.1} Empty return objects not used
 #' @srrstatsNA {NW6.12} Undirected networks not used
+#' @srrstatsTODO {NW6.14} Edgelists are not an accepted input, only adjacency
+#' matrices are accepted.
 #' @noRd
 NULL
 
 
 #' @srrstatsTODO {NW6.10} **Network edge condition tests** *to demonstrate expected behaviour for extreme networks, including as a minimum: the empty network (no edges); networks with a single vertex; networks with isolated vertices or multiple disconnected components; networks with self-loops or multiple edges (where these are not prohibited); and complete networks* (extending **G5.8**).
-#' @srrstatsTODO {NW6.14} *Demonstrate that results are invariant, or change only in the expected manner, when the order of vertices or edges in input data is permuted* (extending **G5.9**).
 #' @noRd
 NULL
 
