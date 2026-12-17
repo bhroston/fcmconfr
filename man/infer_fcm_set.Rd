@@ -25,7 +25,10 @@ infer_fcm_set(
 \arguments{
 \item{adj_matrices}{[\code{list()}]\cr A single adjacency matrix or a list of
 adjacency matrices (n x n) representing FCMs. Matrices can have conventional
-edge weights, IVFN edge weights or TFN edge weights.}
+edge weights, IVFN edge weights or TFN edge weights.
+FCM's are directed networks by definitions and adj_matrices inputs are
+interpreted as directed (i.e., all networks are interpreted as directed).
+Sparse matrix inputs are accepted.}
 
 \item{initial_state_vector}{[\code{vector("double")}]\cr A list of state values
 (one per node) at the start of an FCM simulation. In pulse simulations the

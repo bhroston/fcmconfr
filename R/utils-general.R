@@ -30,6 +30,8 @@
 #' @param adj_matrices  \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #'
 #' @returns \[`list()`]\cr A list of adjacency matrices constructed from the
@@ -114,6 +116,8 @@ standardize_adj_matrices <- function(adj_matrices = list()) {
 #' @param adj_matrix  \[`list() or data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #'
 #' @returns \[`character(1)`]\cr The fcm class. Either 'conventional',
@@ -167,6 +171,8 @@ get_fcm_class_from_adj_matrix <- function(adj_matrix = data.frame()) {
 #' @param adj_matrix \[`list() or data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #'
 #' @returns \[`vector("character")`]\cr A vector of concept names

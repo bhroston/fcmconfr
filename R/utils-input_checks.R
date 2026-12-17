@@ -963,6 +963,8 @@ assert_var_name <- function(var_name_input = "") {
 #' @param adj_matrix A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param fcm_class The class of the FCM represented by the adjacency matrix. Must
 #' be one of the following: 'conventional', 'ivfn', or 'tfn'

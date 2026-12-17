@@ -97,6 +97,8 @@
 #' @param adj_matrix \[`list() or data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param squashing \[`character(1)`]\cr The squashing function used. Must be
 #' one of the following: 'tanh' or 'sigmoid'.

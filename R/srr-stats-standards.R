@@ -58,7 +58,6 @@ NULL
 NULL
 
 
-#' @srrstatsTODO {NW2.4} *Network software which accepts generic input structures should document, and where input permits should assert, expectations on whether networks are directed, and whether they may contain self-loops or multiple edges. In particular, adjacency matrices intended to represent undirected networks should be confirmed to be symmetric.*
 #' @srrstatsTODO {NW5.8} *Network software which returns networks as outputs should either return them in the same form as the corresponding inputs, or follow the guidance of **NW2.0** in using, or demonstrating conversion to, a common representation.*
 #' @srrstatsTODO {NW6.0} *Software which accepts multiple network classes should demonstrate that equivalent networks submitted in each class yield equivalent results, and that classes which are not accepted yield the expected error messages* (**NW2.0**--**NW2.2**).
 #' @srrstatsTODO {NW6.2} *Software which uses sparse representations should demonstrate that results from sparse input are identical to those from equivalent full representations, and that return objects retain sparse structure where documented* (**NW3.0**, **NW3.1**).

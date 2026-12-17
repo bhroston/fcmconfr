@@ -55,6 +55,9 @@ NULL
 #' @param adj_matrices \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
+#' Sparse matrix inputs are accepted.
 #' @param initial_state_vector \[`vector("double")`]\cr A list of state values
 #' (one per node) at the start of an FCM simulation. In pulse simulations the
 #' \code{initial_state_vector}  controls the scenario (i.e., a non-zero value
@@ -352,6 +355,8 @@ infer_fcm_set <- function(adj_matrices = list(matrix()),
 #' @param adj_matrix \[`list() or data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param initial_state_vector \[`vector("double")`]\cr A list of state values
 #' (one per node) at the start of an FCM simulation. In pulse simulations the
@@ -463,6 +468,8 @@ infer_fcm <- function(adj_matrix = data.frame(),
 #' @param adj_matrix \[`list() or data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param initial_state_vector \[`vector("double")`]\cr A list of state values
 #' (one per node) at the start of an FCM simulation. In pulse simulations the
@@ -616,6 +623,8 @@ infer_conventional_fcm <- function(adj_matrix = data.frame(),
 #' @param adj_matrix \[`list() or data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param initial_state_vector \[`vector("double")`]\cr A list of state values
 #' (one per node) at the start of an FCM simulation. In pulse simulations the
@@ -817,6 +826,8 @@ infer_ivfn_or_tfn_fcm <- function(adj_matrix = data.frame(),
 #' @param adj_matrix \[`list() or data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param initial_state_vector \[`vector("double")`]\cr A list of state values
 #' (one per node) at the start of an FCM simulation. In pulse simulations the
@@ -924,6 +935,8 @@ simulate_fcm <- function(adj_matrix = data.frame(),
 #' @param adj_matrix \[`data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param initial_state_vector \[`vector("double")`]\cr A list of state values
 #' (one per node) at the start of an FCM simulation. In pulse simulations the
@@ -1101,6 +1114,8 @@ simulate_conventional_fcm <- function(adj_matrix = matrix(),
 #' @param adj_matrix \[`data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param initial_state_vector \[`vector("double")`]\cr A list of state values
 #' (one per node) at the start of an FCM simulation. In pulse simulations the
@@ -1461,6 +1476,8 @@ squash <- function(value = double(),
 #' @param adj_matrix \[`data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param state_vector \[`vector()`]\cr A list of state values
 #' (one per node) at a particular iteration in a FCM simulation. Each value
@@ -1680,6 +1697,8 @@ convert_element_to_ivfn_or_tfn_if_numeric <- function(element = double(),
 #' @param adj_matrix \[`data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param fcm_class \[`character(1)`]\cr The type of FCM represented by the
 #' adjacency matrix. For this function, may be either 'ivfn' or 'tfn', but
@@ -1779,6 +1798,8 @@ clean_simulation_output <- function(simulation_output, concepts) {
 #' @param adj_matrix \[`data.frame()`]\cr A single adjacency matrix
 #' (n x n) representing FCMs. An adjacency matrix can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param initial_state_vector \[`vector("double")`]\cr A list of state values
 #' (one per node) at the start of an FCM simulation. In pulse simulations the

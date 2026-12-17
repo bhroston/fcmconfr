@@ -23,6 +23,7 @@
 #' @srrstats {NW2.0} Package uses any square (nxn) matrix object; accepts
 #' igraph, networkx, or manuallly-defined adjacency matrices
 #' @srrstats {NW2.1} Square (nxn) matrices are denoted as accepted inputs
+#' @srrstats {NW2.4} Input adjacency matrices are interpreted as directed
 #' @srrstats {NW2.7} Package explicitly accepts Sparse Matrix objects
 #' @srrstats {NW2.9, NW2.10, NW2.10a} fcmconfr() reads adj matrix metadata and passes column
 #' names to output
@@ -268,6 +269,8 @@ NULL
 #' @param adj_matrices \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param agg_function \[`character(1)`]\cr Aggregate the adj. matrices into a single FCM by taking
 #' either the mean or median of the edge weights for edges included in multiple maps
@@ -645,6 +648,9 @@ get_fcmconfr_inferences <- function(fcmconfr_result_obj = list(),
 #' @param adj_matrices \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
+#' Sparse matrix inputs are accepted.
 #' @param \[`character(1)`]\cr agg_function Aggregate the adj. matrices into a single FCM by taking
 #' either the mean or median of the edge weights for edges included in multiple maps
 #' @param num_mc_fcms \[`integer(1)` - Positive] The number of inferences to

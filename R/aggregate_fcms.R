@@ -166,6 +166,8 @@
 #' @param adj_matrices \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param agg_function \[`character(1)`]\cr Choice of aggregation method
 #' (mean, median) for producing a single "collective" FCM from a group of
@@ -284,6 +286,8 @@ aggregate_fcms <- function(adj_matrices = list(),
 #' @param adj_matrices \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param agg_function \[`character(1)`]\cr Choice of aggregation method
 #' (mean, median) for producing a single "collective" FCM from a group of
@@ -413,6 +417,8 @@ aggregate_conventional_fcms <- function(adj_matrices = list(),
 #' @param adj_matrices \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param agg_function \[`character(1)`]\cr Choice of aggregation method
 #' (mean, median) for producing a single "collective" FCM from a group of
@@ -529,6 +535,8 @@ aggregate_fcms_w_ivfns <- function(adj_matrices = list(),
 #' @param adj_matrices \[`list()`]\cr A single adjacency matrix or a list of
 #' adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 #' edge weights, IVFN edge weights or TFN edge weights.
+#' FCM's are directed networks by definitions and adj_matrices inputs are
+#' interpreted as directed (i.e., all networks are interpreted as directed).
 #' Sparse matrix inputs are accepted.
 #' @param agg_function \[`character(1)`]\cr Choice of aggregation method
 #' (mean, median) for producing a single "collective" FCM from a group of

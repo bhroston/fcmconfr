@@ -18,6 +18,8 @@ build_monte_carlo_fcms(
 \item{adj_matrices}{[\code{list()}]\cr A single adjacency matrix or a list of
 adjacency matrices (n x n) representing FCMs. Matrices can have conventional
 edge weights, IVFN edge weights or TFN edge weights.
+FCM's are directed networks by definitions and adj_matrices inputs are
+interpreted as directed (i.e., all networks are interpreted as directed).
 Sparse matrix inputs are accepted.}
 
 \item{n_samples}{[\code{integer()} - Positive]\cr The number of samples to draw
