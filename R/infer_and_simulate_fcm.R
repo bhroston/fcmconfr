@@ -1927,6 +1927,7 @@ check_simulation_inputs <- function(adj_matrix = data.frame(),
   }
   # ----
 
+
   # Generic type (autotest-passing) checkmate tests ----
   initial_state_vector_check <- check_fcmconfr_input(initial_state_vector, check = "numeric_vector", var_name = "initial_state_vector")
   clamping_vector_check <- check_fcmconfr_input(clamping_vector, check = "numeric_vector", var_name = "clamping_vector")
@@ -1959,6 +1960,7 @@ check_simulation_inputs <- function(adj_matrix = data.frame(),
   # Additional initial_state_vector_checks
   initial_state_vector_generic_check_passed <- isTRUE(initial_state_vector_check)
   if (initial_state_vector_generic_check_passed && (!setequal(length(initial_state_vector), n_nodes))) {
+    browser()
     stop(cli::format_error(c(
       "x" = "Error: {.var initial_state_vector} must be the same length as the number of nodes in input {.var adj_matrix}",
       "+++++ Length of {.var initial_state_vector} is {length(initial_state_vector)}, but should be {n_nodes}"
@@ -2067,6 +2069,11 @@ check_simulation_inputs <- function(adj_matrix = data.frame(),
 #' @examples
 #' NULL
 print.infer_conventional_fcm <- function(x, ...) {
+
+  if ("adj_matrix_index" %in% colnames(x$inference)) {
+    x$inference <- x$inference[colnames(x$inference) != "adj_matrix_index"]
+  }
+
   cat(paste0("fcmconfr: ", "conventional"),
       "\n $inference\n",
       paste0("  ", colnames(x$inference), ": ", round(x$inference, digits = 2), sep = "\n"),

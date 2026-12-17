@@ -279,7 +279,7 @@ check_square_adj_matrix <- function(x = matrix()) {
     )))
   }
 
-  class_options <-  c("matrix", "array", "data.frame", "dgCMatrix", "data.table", "tibble", "tbl_df", "sparseMatrix", "adj_matrix_w_ivfns", "adj_matrix_w_tfns")
+  class_options <-  c("matrix", "data.frame", "dgCMatrix", "data.table", "tibble", "tbl_df", "sparseMatrix", "adj_matrix_w_ivfns", "adj_matrix_w_tfns")
   class_options_text <- paste0("'", cli::ansi_collapse(class_options, sep = "' '", sep2 = "' or '", last = "' or '"), "'")
 
   res <- checkmate::check_choice(methods::is(x)[1], choices = class_options)

@@ -58,9 +58,6 @@ NULL
 NULL
 
 
-#' @srrstatsTODO {NW5.8} *Network software which returns networks as outputs should either return them in the same form as the corresponding inputs, or follow the guidance of **NW2.0** in using, or demonstrating conversion to, a common representation.*
-#' @srrstatsTODO {NW6.0} *Software which accepts multiple network classes should demonstrate that equivalent networks submitted in each class yield equivalent results, and that classes which are not accepted yield the expected error messages* (**NW2.0**--**NW2.2**).
-#' @srrstatsTODO {NW6.2} *Software which uses sparse representations should demonstrate that results from sparse input are identical to those from equivalent full representations, and that return objects retain sparse structure where documented* (**NW3.0**, **NW3.1**).
 #' @srrstatsTODO {NW6.10} **Network edge condition tests** *to demonstrate expected behaviour for extreme networks, including as a minimum: the empty network (no edges); networks with a single vertex; networks with isolated vertices or multiple disconnected components; networks with self-loops or multiple edges (where these are not prohibited); and complete networks* (extending **G5.8**).
 #' @srrstatsTODO {NW6.14} *Demonstrate that results are invariant, or change only in the expected manner, when the order of vertices or edges in input data is permuted* (extending **G5.9**).
 #' @noRd

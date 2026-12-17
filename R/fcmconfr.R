@@ -466,9 +466,9 @@ fcmconfr <- function(adj_matrices = list(),
     aggregate_adj_matrix <- aggregate_fcms(adj_matrices, agg_function, include_zeroes_in_sampling, skip_checks = TRUE)
     # Infer aggregate adj_matrix
     aggregate_fcm_inference <- infer_fcm(aggregate_adj_matrix$adj_matrix, initial_state_vector, clamping_vector, activation, squashing, lambda, point_of_inference, max_iter, min_error, skip_checks = TRUE)
-    aggregate_fcm_inference$inferences <- data.frame(cbind("adj_matrix_index" = "aggregate", aggregate_fcm_inference$inferences))
-    colnames(aggregate_fcm_inference$inferences) <- c("adj_matrix_index", concept_names)
-    attr(aggregate_fcm_inference$inferences, "index") <- "adj_matrix_index"
+    aggregate_fcm_inference$inference <- data.frame(cbind("adj_matrix_index" = "aggregate", aggregate_fcm_inference$inference))
+    colnames(aggregate_fcm_inference$inference) <- c("adj_matrix_index", concept_names)
+    attr(aggregate_fcm_inference$inference, "index") <- "adj_matrix_index"
   }
   # ----
 

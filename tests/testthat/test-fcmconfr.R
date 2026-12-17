@@ -1,11 +1,14 @@
 
 #' @srrstats {EA6.0, EA6.0a, EA6.0b, EA6.0e}
 #' @srrstats {EA6.0c, EA6.0d}
+#' @srrstats {NW6.0, NW6.1} Verify consistent outputs across varied input matrix
+#'  classes
 #' @srrstats {NW6.3, NW6.4} Validate output labels
 #' @noRd
 NULL
 
 requireNamespace("igraph")
+set.seed(12345)
 
 # fcmconfr ----
 test_that("fcmconfr works", {
@@ -357,49 +360,340 @@ test_that("pulse only fcmconfr works", {
 
 
 
-test_that("fcmconfr works with igraph inputs", {
-  fcms_as_igraph_objects <- lapply(sample_fcms$large_fcms$conventional_fcms, function(fcm) {
+test_that("fcmconfr works with igraph, tibble, matrix, etc. inputs", {
+
+  expect_identical_fcmconfr_results <- function(fcmconfr_output_a, fcmconfr_output_b) {
+    expect_identical(fcmconfr_output_a$fcm_class, fcmconfr_output_b$fcm_class)
+    expect_identical(fcmconfr_output_a$aggregate_adj_matrix, fcmconfr_output_b$aggregate_adj_matrix)
+    expect_identical(fcmconfr_output_a$concepts, fcmconfr_output_b$concepts)
+    expect_identical(fcmconfr_output_a$inferences$individual_fcms$inferences, fcmconfr_output_b$inferences$individual_fcms$inferences)
+    expect_identical(fcmconfr_output_a$inferences$aggregate_fcm$inferences, fcmconfr_output_b$inferences$aggregate_fcm$inferences)
+
+    mc_inferences_a <- apply(fcmconfr_output_a$inferences$monte_carlo_fcms$inferences[,-1], c(1,2), round, digits = 1)
+    mc_inferences_b <- apply(fcmconfr_output_b$inferences$monte_carlo_fcms$inferences[,-1], c(1,2), round, digits = 1)
+    expect_equal(mc_inferences_a, mc_inferences_b)
+
+    return(TRUE)
+  }
+
+
+  # Define state vector inputs
+  test_initial_state_vector <- rep(1, unique(dim(sample_fcms$simple_fcms$conventional_fcms[[1]])))
+  test_clamping_vector <- rep(0, unique(dim(sample_fcms$simple_fcms$conventional_fcms[[1]])))
+  test_clamping_vector[3] <- 1
+
+  # Define various fcm adj_matrices input classes
+  fcms_as_dataframe_objects <- sample_fcms$simple_fcms$conventional_fcms[1:5]
+  concepts <- colnames(fcms_as_dataframe_objects[[1]])
+
+  fcms_as_matrix_objects <- lapply(sample_fcms$simple_fcms$conventional_fcms[1:5], function(fcm) {
+    as.matrix(fcm)
+  })
+
+  fcms_as_array_objects <- lapply(sample_fcms$simple_fcms$conventional_fcms[1:5], function(fcm) {
+    array_obj <- array(data = unlist(fcm), dim = c(7, 7))
+    colnames(array_obj) <- concepts
+    array_obj
+  })
+
+  fcms_as_dgCMatrix_objects <- lapply(sample_fcms$simple_fcms$conventional_fcms[1:5], function(fcm) {
+    Matrix::Matrix(as.matrix(fcm))
+  })
+
+  fcms_as_sparseMatrix_objects <- lapply(sample_fcms$simple_fcms$conventional_fcms[1:5], function(fcm) {
+    Matrix::Matrix(as.matrix(fcm), sparse = TRUE)
+  })
+
+  fcms_as_datatable_objects <- lapply(sample_fcms$simple_fcms$conventional_fcms[1:5], function(fcm) {
+    data.table::as.data.table(fcm)
+  })
+
+  fcms_as_tibble_objects <- lapply(sample_fcms$simple_fcms$conventional_fcms[1:5], function(fcm) {
+    tibble::as_tibble(fcm)
+  })
+
+  fcms_as_igraph_objects <- lapply(sample_fcms$simple_fcms$conventional_fcms[1:5], function(fcm) {
     igraph::graph_from_adjacency_matrix(as.matrix(fcm), mode = "directed", weighted = TRUE)
   })
   fcms_from_igraph_objects <- lapply(fcms_as_igraph_objects, igraph::as_adjacency_matrix, attr = "weight")
 
-  test_initial_state_vector <- rep(1, unique(dim(sample_fcms$large_fcms$conventional_fcms[[1]])))
-  test_clamping_vector <- rep(0, unique(dim(sample_fcms$large_fcms$conventional_fcms[[1]])))
-  test_clamping_vector[3] <- 1
+  # test dataframe ----
+  invisible(capture.output(
+    test_dataframe <- fcmconfr(
+      adj_matrices = fcms_as_dataframe_objects,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = test_initial_state_vector,
+      clamping_vector = test_clamping_vector,
+      activation = 'kosko',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = "final",
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = "median",
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 100,
+      # Runtime Options
+      show_progress = FALSE,
+      parallel = FALSE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = TRUE,
+      include_zeroes_in_sampling = FALSE,
+      include_sims_in_output = FALSE
+    )
+  ))
 
-  expect_warning(
-    invisible(capture.output(
-      test <- fcmconfr(
-        adj_matrices = fcms_from_igraph_objects,
-        # Aggregation and Monte Carlo Sampling
-        agg_function = 'mean',
-        num_mc_fcms = 100,
-        # Simulation
-        initial_state_vector = test_initial_state_vector,
-        clamping_vector = test_clamping_vector,
-        activation = 'kosko',
-        squashing = 'sigmoid',
-        lambda = 1,
-        point_of_inference = "final",
-        max_iter = 100,
-        min_error = 1e-05,
-        # Inference Estimation (bootstrap)
-        ci_centering_function = "median",
-        confidence_interval = 0.95,
-        num_ci_bootstraps = 1000,
-        # Runtime Options
-        show_progress = TRUE,
-        parallel = TRUE,
-        n_cores = 2,
-        # Additional Options
-        run_agg_calcs = TRUE,
-        run_mc_calcs = TRUE,
-        run_ci_calcs = TRUE,
-        include_zeroes_in_sampling = FALSE,
-        include_sims_in_output = TRUE
-      )
-    ))
-  )
+  # test matrix ----
+  invisible(capture.output(
+    test_matrix <- fcmconfr(
+      adj_matrices = fcms_as_matrix_objects,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = test_initial_state_vector,
+      clamping_vector = test_clamping_vector,
+      activation = 'kosko',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = "final",
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = "median",
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 100,
+      # Runtime Options
+      show_progress = FALSE,
+      parallel = FALSE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = TRUE,
+      include_zeroes_in_sampling = FALSE,
+      include_sims_in_output = FALSE
+    )
+  ))
+  expect_identical_fcmconfr_results(test_dataframe, test_matrix)
+
+
+  # test igraph ----
+  invisible(capture.output(
+    test_igraph <- fcmconfr(
+      adj_matrices = fcms_from_igraph_objects,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = test_initial_state_vector,
+      clamping_vector = test_clamping_vector,
+      activation = 'kosko',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = "final",
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = "median",
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 100,
+      # Runtime Options
+      show_progress = FALSE,
+      parallel = FALSE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = TRUE,
+      include_zeroes_in_sampling = FALSE,
+      include_sims_in_output = FALSE
+    )
+  ))
+  expect_identical_fcmconfr_results(test_dataframe, test_igraph)
+
+
+  # test array ----
+  invisible(capture.output(
+    test_array <- fcmconfr(
+      adj_matrices = fcms_as_array_objects,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = test_initial_state_vector,
+      clamping_vector = test_clamping_vector,
+      activation = 'kosko',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = "final",
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = "median",
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 100,
+      # Runtime Options
+      show_progress = FALSE,
+      parallel = FALSE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = TRUE,
+      include_zeroes_in_sampling = FALSE,
+      include_sims_in_output = FALSE
+    )
+  ))
+  expect_identical_fcmconfr_results(test_dataframe, test_array)
+
+
+  # test dgCMatrix ----
+  invisible(capture.output(
+    test_dgCMatrix <- fcmconfr(
+      adj_matrices = fcms_as_dgCMatrix_objects,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = test_initial_state_vector,
+      clamping_vector = test_clamping_vector,
+      activation = 'kosko',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = "final",
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = "median",
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 100,
+      # Runtime Options
+      show_progress = FALSE,
+      parallel = FALSE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = TRUE,
+      include_zeroes_in_sampling = FALSE,
+      include_sims_in_output = FALSE
+    )
+  ))
+  expect_identical_fcmconfr_results(test_dataframe, test_dgCMatrix)
+
+
+  # test sparseMatrix ----
+  invisible(capture.output(
+    test_sparseMatrix <- fcmconfr(
+      adj_matrices = fcms_as_sparseMatrix_objects,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = test_initial_state_vector,
+      clamping_vector = test_clamping_vector,
+      activation = 'kosko',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = "final",
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = "median",
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 100,
+      # Runtime Options
+      show_progress = FALSE,
+      parallel = FALSE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = TRUE,
+      include_zeroes_in_sampling = FALSE,
+      include_sims_in_output = FALSE
+    )
+  ))
+  expect_identical_fcmconfr_results(test_dataframe, test_sparseMatrix)
+
+
+  # test datatable ----
+  invisible(capture.output(
+    test_tibble <- fcmconfr(
+      adj_matrices = fcms_as_tibble_objects,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = test_initial_state_vector,
+      clamping_vector = test_clamping_vector,
+      activation = 'kosko',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = "final",
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = "median",
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 100,
+      # Runtime Options
+      show_progress = FALSE,
+      parallel = FALSE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = TRUE,
+      include_zeroes_in_sampling = FALSE,
+      include_sims_in_output = FALSE
+    )
+  ))
+  expect_identical_fcmconfr_results(test_dataframe, test_tibble)
+
+
+  invisible(capture.output(
+    test_datatable <- fcmconfr(
+      adj_matrices = fcms_as_datatable_objects,
+      # Aggregation and Monte Carlo Sampling
+      agg_function = 'mean',
+      num_mc_fcms = 100,
+      # Simulation
+      initial_state_vector = test_initial_state_vector,
+      clamping_vector = test_clamping_vector,
+      activation = 'kosko',
+      squashing = 'sigmoid',
+      lambda = 1,
+      point_of_inference = "final",
+      max_iter = 100,
+      min_error = 1e-05,
+      # Inference Estimation (bootstrap)
+      ci_centering_function = "median",
+      confidence_interval = 0.95,
+      num_ci_bootstraps = 100,
+      # Runtime Options
+      show_progress = FALSE,
+      parallel = FALSE,
+      n_cores = 2,
+      # Additional Options
+      run_agg_calcs = TRUE,
+      run_mc_calcs = TRUE,
+      run_ci_calcs = TRUE,
+      include_zeroes_in_sampling = FALSE,
+      include_sims_in_output = FALSE
+    )
+  ))
+  expect_identical_fcmconfr_results(test_dataframe, test_datatable)
+
+
 })
 # ----
 
