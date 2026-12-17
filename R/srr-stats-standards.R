@@ -54,7 +54,7 @@ NULL
 #' @srrstatsNA {NW4.7, NW4.7a, NW4.8, NW5.6, NW6.5, NW6.6} No network "grouping" algorithms used
 #' @srrstatsNA {NW5.1} Empty return objects not used
 #' @srrstatsNA {NW6.12} Undirected networks not used
-#' @srrstatsTODO {NW6.14} Edgelists are not an accepted input, only adjacency
+#' @srrstatsNA {NW6.14} Edgelists are not an accepted input, only adjacency
 #' matrices are accepted.
 #' @noRd
 NULL
