@@ -30,6 +30,8 @@
 #' @srrstats {NW2.12} Use default column names where none are given in input
 #' @srrstats {NW5.0, NW5.7, NW6.9} fcmconfr outputs contain input metadata and all control parameters
 #' @srrstats {NW5.2, NW5.3, NW5.4} Robust outputs available (print, summary)
+#' @srrstats {NW5.8} Networks are returned as dataframe objects for consistency
+#' across package operations
 #' @srrstats {NW5.9} Plotting routine examples given in vignette
 #' @noRd
 NULL
