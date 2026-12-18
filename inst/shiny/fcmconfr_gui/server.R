@@ -19,7 +19,7 @@ shiny_server <- function(input, output, session) {
   # fcmconfr_gui documentation). Repeated here for tests that do not
   # read the global app_env definition defined outside shiny_server.
   if (!exists("app_env")) {
-    app_env = search_env
+    app_env <- search_env
   }
 
   is_list_or_df <- function(name) {
