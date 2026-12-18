@@ -206,6 +206,8 @@ test_that("aggregate_fcms catches boundary cases", {
   )
   test_fcms <- list(test_adj_matrix_1, test_adj_matrix_2, test_adj_matrix_3)
   expect_error(aggregate_fcms(test_fcms, "mean", include_zeroes_in_sampling = TRUE))
+
+  expect_no_error(aggregate_fcms(test_adj_matrix_1, "mean", include_zeroes_in_sampling = TRUE))
 })
 
 

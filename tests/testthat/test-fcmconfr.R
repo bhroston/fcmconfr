@@ -11,6 +11,7 @@ requireNamespace("igraph")
 set.seed(12345)
 
 # fcmconfr ----
+print("test-fcmconfr 1/7")
 test_that("fcmconfr works", {
 
   test_adj_matrix_1 <- data.frame(
@@ -270,7 +271,7 @@ test_that("fcmconfr works", {
 })
 
 
-
+print("test-fcmconfr 2/7")
 test_that("pulse only fcmconfr works", {
   # salinization_conventional_fcms <- salinization_conventional_fcms
 
@@ -359,7 +360,7 @@ test_that("pulse only fcmconfr works", {
 })
 
 
-
+print("test-fcmconfr 3/7")
 test_that("fcmconfr works with igraph, tibble, matrix, etc. inputs", {
 
   expect_identical_fcmconfr_results <- function(fcmconfr_output_a, fcmconfr_output_b) {
@@ -697,7 +698,7 @@ test_that("fcmconfr works with igraph, tibble, matrix, etc. inputs", {
 })
 # ----
 
-
+print("test-fcmconfr 4/7")
 test_that("check_fcmconfr_inputs works", {
 
   # Confirm warnings if no agg_function defined ----
@@ -904,7 +905,7 @@ test_that("check_fcmconfr_inputs works", {
 
 })
 
-
+print("test-fcmconfr 5/7")
 test_that("get_fcmconfr_inferences works", {
 
   invisible(capture.output(
@@ -1018,7 +1019,7 @@ test_that("get_fcmconfr_inferences works", {
 
 })
 
-
+print("test-fcmconfr 6/7")
 test_that("summary.fcmconfr and print.summary.fcmconfr works", {
 
   # Individuals, Aggregate, Monte Carlo, and Bootstrap
@@ -1177,7 +1178,7 @@ test_that("summary.fcmconfr and print.summary.fcmconfr works", {
   )
 })
 
-
+print("test-fcmconfr 7/7")
 test_that("print.fcmconfr works", {
   test_adj_matrix_1 <- data.frame(
     "A" = c(0, 0, 0, 0),

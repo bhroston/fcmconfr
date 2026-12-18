@@ -32,7 +32,7 @@ tfn_example_fcmconfr <- fcmconfr(
 
 # Plot Defaults
 plot(tfn_example_fcmconfr,
-     interactive = FALSE, # Set to TRUE to open shiny app
+     shiny = FALSE, # Set to TRUE to open shiny app
      # Plot Formatting Parameters
      filter_limit = 1e-4,
      xlim = c(-1, 1),
@@ -55,7 +55,7 @@ plot(tfn_example_fcmconfr,
 
 # Different from Plot Defaults
 plot(tfn_example_fcmconfr,
-     interactive = FALSE, # Set to TRUE to open shiny app
+     shiny = FALSE, # Set to TRUE to open shiny app
      # Plot Formatting Parameters
      filter_limit = 1e-4,
      xlim = c(-0.6, 0.6),

@@ -466,7 +466,7 @@ fcmconfr <- function(adj_matrices = list(),
     aggregate_adj_matrix <- aggregate_fcms(adj_matrices, agg_function, include_zeroes_in_sampling, skip_checks = TRUE)
     # Infer aggregate adj_matrix
     aggregate_fcm_inference <- infer_fcm(aggregate_adj_matrix$adj_matrix, initial_state_vector, clamping_vector, activation, squashing, lambda, point_of_inference, max_iter, min_error, skip_checks = TRUE)
-    aggregate_fcm_inference$inference <- data.frame(cbind("adj_matrix_index" = "aggregate", aggregate_fcm_inference$inference))
+    aggregate_fcm_inference$inference <- data.frame(cbind("adj_matrix_index" = "aggregate", aggregate_fcm_inference$inferences))
     colnames(aggregate_fcm_inference$inference) <- c("adj_matrix_index", concept_names)
     attr(aggregate_fcm_inference$inference, "index") <- "adj_matrix_index"
   }
@@ -580,7 +580,7 @@ get_fcmconfr_inferences <- function(fcmconfr_result_obj = list(),
       aggregate_inferences <- tidyr::pivot_longer(aggregate_inferences, cols = seq_along(aggregate_inferences)[-1], names_to = "node")
       inferences_list$aggregate_inferences <- aggregate_inferences
     } else if (fcm_class == "ivfn") {
-      aggregate_inferences_df <- fcmconfr_result_obj$inferences$aggregate_fcm$inferences
+      aggregate_inferences_df <- fcmconfr_result_obj$inferences$aggregate_fcm$inference
       aggregate_inferences_df_no_index <- aggregate_inferences_df[colnames(aggregate_inferences_df) != attr(aggregate_inferences_df, "index")]
       crisp_aggregate_inferences <- apply(aggregate_inferences_df_no_index, c(1, 2), function(element) (element[[1]]$lower + element[[1]]$upper)/2)
       lower_aggregate_inferences <- apply(aggregate_inferences_df_no_index, c(1, 2), function(element) element[[1]]$lower)
@@ -595,7 +595,7 @@ get_fcmconfr_inferences <- function(fcmconfr_result_obj = list(),
       attr(aggregate_inferences, "index") <- "node"
       inferences_list$aggregate_inferences <- aggregate_inferences
     } else if (fcm_class == "tfn") {
-      aggregate_inferences_df <- fcmconfr_result_obj$inferences$aggregate_fcm$inferences
+      aggregate_inferences_df <- fcmconfr_result_obj$inferences$aggregate_fcm$inference
       aggregate_inferences_df_no_index <- aggregate_inferences_df[colnames(aggregate_inferences_df) != attr(aggregate_inferences_df, "index")]
       crisp_aggregate_inferences <- apply(aggregate_inferences_df_no_index, c(1, 2), function(element) (element[[1]]$lower + element[[1]]$mode + element[[1]]$upper)/3)
       lower_aggregate_inferences <- apply(aggregate_inferences_df_no_index, c(1, 2), function(element) element[[1]]$lower)
